@@ -1,0 +1,413 @@
+/* Basic Styles */
+:root {
+    --background-color: #ffffff;
+    --text-color: #333333;
+    --primary-color: #4CAF50;
+    --secondary-background-color: #f0f0f0;
+    --border-color: #e0e0e0;
+    --card-background: #ffffff;
+    --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+html.dark {
+    --background-color: #1a1a1a;
+    --text-color: #f5f5f5;
+    --primary-color: #66BB6A;
+    --secondary-background-color: #2a2a2a;
+    --border-color: #3a3a3a;
+    --card-background: #2a2a2a;
+    --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* Header */
+header {
+    background-color: var(--secondary-background-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header-content h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+select, input[type="search"], button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Progress Ring */
+.progress-ring-container {
+    position: relative;
+    width: 40px;
+    height: 40px;
+}
+
+.progress-ring-circle {
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.progress-text {
+    font-size: 0.75rem;
+    fill: var(--text-color);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Main Layout */
+main {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem;
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+.sidebar {
+    width: 250px; /* Default width for sidebar */
+    flex-shrink: 0;
+    background-color: var(--card-bg);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 120px); /* Adjust based on header/footer */
+    overflow-y: auto;
+    transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.sidebar h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+#toggle-sidebar {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 0;
+    line-height: 1;
+}
+
+#toggle-sidebar:hover {
+    color: var(--primary-color);
+}
+
+.sidebar.collapsed {
+    width: 50px;
+    /* Hide content, keep only toggle button visible */
+    transform: translateX(0);
+}
+
+.sidebar.collapsed .tag-filters,
+.sidebar.collapsed h2:not(:has(#toggle-sidebar)) {
+    display: none;
+}
+
+.sidebar.collapsed h2 #toggle-sidebar {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sidebar.collapsed + #calendar-grid {
+    flex-grow: 1; /* Allow calendar grid to take full width */
+}
+
+#calendar-grid {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+/* Day Card */
+.day-card {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    padding: 1rem;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.day-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.day-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.day-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.tag {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+}
+
+.day-card-tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.day-card-task-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.day-card-task-item input[type="checkbox"] {
+    margin: 0;
+}
+
+.completion-bar-container {
+    width: 100%;
+    background-color: var(--border-color);
+    border-radius: 5px;
+    height: 8px;
+    margin-top: auto;
+}
+
+.completion-bar {
+    height: 100%;
+    width: 0%;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    transition: width 0.3s ease-in-out;
+}
+
+/* Details Drawer */
+.details-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Hidden by default */
+    width: 400px;
+    height: 100%;
+    background-color: var(--card-background);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+    transition: right 0.3s ease-in-out;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.details-drawer.open {
+    right: 0;
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.drawer-header h2 {
+    margin: 0;
+}
+
+.drawer-content {
+    padding: 1rem;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.drawer-content textarea {
+    width: 100%;
+    min-height: 100px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 0.5rem;
+    background-color: var(--secondary-background-color);
+    color: var(--text-color);
+    resize: vertical;
+}
+
+.drawer-content button {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* Toast Notifications */
+#toast-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.toast {
+    background-color: var(--card-background);
+    color: var(--text-color);
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    max-width: 300px;
+    word-wrap: break-word;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeInSlideUp 0.3s forwards;
+}
+
+.toast-error {
+    border: 1px solid #e57373;
+}
+
+.toast-success {
+    border: 1px solid #81C784;
+}
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--secondary-background-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .controls {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    main {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-height: none;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+
+    .day-card {
+        min-height: 120px;
+        padding: 0.75rem;
+    }
+
+    .details-drawer {
+        width: 100%;
+        right: -100%;
+    }
+
+    .details-drawer.open {
+        right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    select, input[type="search"], button {
+        width: 100%;
+    }
+
+    .calendar-grid {
+        grid-template-columns: 1fr; /* Single column on very small screens */
+    }
+
+    .day-card {
+        min-height: 100px;
+    }
+}

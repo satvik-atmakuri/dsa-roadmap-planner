@@ -1,0 +1,108 @@
+/* print.css */
+
+@page {
+    size: A4 portrait;
+    margin: 1cm;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #000;
+    background-color: #fff;
+}
+
+header, footer, .controls, .sidebar, .details-drawer {
+    display: none !important;
+}
+
+main {
+    display: block !important;
+    width: 100% !important;
+    margin: 0;
+    padding: 0;
+    flex-direction: column !important;
+}
+
+.container {
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.calendar-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    gap: 0.5cm !important;
+    page-break-inside: avoid;
+}
+
+.day-card {
+    border: 1px solid #ccc;
+    padding: 0.5cm;
+    box-shadow: none;
+    border-radius: 0;
+    min-height: 80px;
+    page-break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25cm;
+}
+
+.day-card.empty {
+    background-color: #f8f8f8;
+    border-color: #eee;
+}
+
+.day-card-header {
+    font-weight: bold;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.day-card-tags .tag {
+    background-color: #e0e0e0;
+    color: #666;
+    font-size: 0.6em;
+    padding: 0.1cm 0.3cm;
+    border-radius: 2px;
+}
+
+.day-card-tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.8em;
+}
+
+.day-card-task-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25cm;
+    margin-bottom: 0.1cm;
+}
+
+.day-card-task-item input[type="checkbox"] {
+    margin-right: 0.2cm;
+}
+
+.completion-pill {
+    font-size: 0.7em;
+    background-color: #e6ffe6;
+    color: #4CAF50;
+    padding: 0.1cm 0.2cm;
+    border-radius: 3px;
+}
+
+.completion-bar-container {
+    display: none;
+}
+
+/* Ensure tasks are visible and not truncated */
+.day-card-tasks li:nth-child(n+5) {
+    display: block !important; 
+}

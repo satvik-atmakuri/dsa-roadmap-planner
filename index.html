@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Roadmap Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+    <header role="banner">
+        <div class="container header-content">
+            <h1>DSA Roadmap</h1>
+            <div class="controls" role="navigation" aria-label="Main controls">
+                <label for="month-select" class="sr-only">Select Month</label>
+                <select id="month-select" aria-label="Select Month">
+                    <option value="month-1">Month 1</option>
+                    <option value="month-2">Month 2</option>
+                    <option value="month-3">Month 3</option>
+                </select>
+                <div class="progress-ring-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Overall progress">
+                    <svg class="progress-ring" width="40" height="40">
+                        <circle class="progress-ring-circle" stroke="#e0e0e0" stroke-width="4" fill="transparent" r="18" cx="20" cy="20"/>
+                        <circle class="progress-ring-progress" stroke="#4CAF50" stroke-width="4" fill="transparent" r="18" cx="20" cy="20" stroke-dasharray="0 113.097"/>
+                        <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" class="progress-text">0%</text>
+                    </svg>
+                </div>
+                <label for="search-input" class="sr-only">Search tasks, tags, notes</label>
+                <input type="search" id="search-input" placeholder="Search tasks, tags, notes..." aria-label="Search tasks, tags, notes">
+                <button id="theme-toggle" aria-label="Toggle light and dark theme">🌙</button>
+                <button id="import-export-button" aria-label="Import or export roadmap data">Import/Export</button>
+                <button id="reset-button" aria-label="Reset all progress">Reset Progress</button>
+                <button id="print-button" aria-label="Print or export to PDF">Print/PDF</button>
+            </div>
+        </div>
+    </header>
+    <main role="main">
+        <aside class="sidebar" role="complementary" aria-label="Tag filters">
+            <h2>Tags <button id="toggle-sidebar" aria-label="Toggle tag filters sidebar">&#9776;</button></h2>
+            <div id="tag-filters" class="tag-filters" role="group" aria-label="Filter by tags">
+                <!-- Tag checkboxes will be rendered here -->
+            </div>
+        </aside>
+        <section id="calendar-grid" class="calendar-grid" role="grid" aria-label="Roadmap calendar">
+            <!-- Calendar days will be rendered here -->
+        </section>
+    </main>
+    <footer role="contentinfo">
+        <div class="container">
+            <p>Streak: <span id="streak-counter" aria-live="polite">0</span> days</p>
+        </div>
+    </footer>
+
+    <div id="details-drawer" class="details-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-day-number">
+        <div class="drawer-header">
+            <h2 id="drawer-day-number">Day N</h2>
+            <button id="close-drawer" aria-label="Close day details drawer">✕</button>
+        </div>
+        <div class="drawer-content">
+            <div id="drawer-tasks" role="group" aria-label="Day tasks">
+                <!-- Full task list with links -->
+            </div>
+            <h3>Notes</h3>
+            <label for="drawer-notes" class="sr-only">Day notes</label>
+            <textarea id="drawer-notes" placeholder="Add your notes here..." aria-label="Day notes"></textarea>
+            <button id="add-personal-task" aria-label="Add a personal task for this day">Add Personal Task</button>
+            <button id="mark-all-complete" aria-label="Mark all tasks complete for this day">Mark All Complete</button>
+            <button id="snooze-task" style="display: none;" aria-label="Snooze selected task to next day">Snooze Selected Task</button>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
